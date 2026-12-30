@@ -214,12 +214,13 @@
           <button class="chip" data-jump="variables">Variables</button>
           <button class="chip" data-jump="loops">Loops</button>
           <button class="chip" data-jump="decisions">Decisions (if / else)</button>
+          <button class="chip" data-jump="lists">Lists</button>
           <button class="chip" data-jump="debug">Debug This</button>
         </div>
         <div class="meta-row">
           <span class="meta-pill"><b>100% free</b> — always</span>
           <span class="meta-pill"><b>Simple English</b> — beginner first</span>
-          <span class="meta-pill"><b>6 notes</b> ready now</span>
+          <span class="meta-pill"><b>7 notes</b> ready now</span>
         </div>
       </div>
       <aside class="hero-card" aria-label="How to use these notes">
@@ -263,6 +264,13 @@
         <p>Programs that choose. Check a condition, take one road or the other — pass or try again.</p>
         <span class="when">Sun Dec 27 · 10:30 AM NPT</span>
         <button class="btn btn-blue" data-jump="decisions">Read the note →</button>
+      </article>
+      <article class="ep">
+        <div class="ep-top"><span class="ep-num">EPISODE 4</span><span class="badge badge-ready">Notes ready</span></div>
+        <h3>Lists — one name, many things</h3>
+        <p>Keep many values in one place — and remember, the computer counts from 0, not 1.</p>
+        <span class="when">Wed Dec 30 · 10:30 AM NPT</span>
+        <button class="btn btn-blue" data-jump="lists">Read the note →</button>
       </article>
     </div>
   </section>
@@ -370,6 +378,7 @@
           <li><strong>Numbers &amp; text</strong> — know what kind of value you hold.</li>
           <li><strong>Loops</strong> — let the program repeat.</li>
           <li><strong>Decisions</strong> — let the program choose.</li>
+          <li><strong>Lists</strong> — many things, one name, counting from 0.</li>
           <li><strong>Debug</strong> — read errors calmly, fix one thing at a time.</li>
         </ol>
         <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
@@ -496,6 +505,25 @@ var NOTES = [
     mistake: 'Changing five things at once when something breaks. Fix only the thing the error names, run again, then look at the next error. One fix at a time is faster — and it is how real programmers debug too.',
     recap: ["Read the last line of the error first", "NameError usually means a typo in a name", "Fix one thing, run again, repeat", "Errors are directions, not judgments"],
     quiz: { q: "Which one compares two values in Python?", opts: ["= (single)", "== (double)", "Both work the same"], answer: 1, why: "Correct — == compares (is it equal?). A single = puts a value into a box. Mixing them up is the most common beginner bug of all." }
+  },
+  {
+    id: "lists", num: "Note 7 \u00b7 Episode 4", cat: "python", catLabel: "Python Basics",
+    title: "Lists \u2014 one name, many things (and counting from 0)",
+    idea: "A list keeps many values under one name, like items on one shelf. The surprise: the computer counts the shelf from 0, so the first item is number 0, not number 1.",
+    mins: "5 min", level: "Beginner",
+    diagram: "boxes",
+    code: 'fruits = ["apple", "banana", "mango"]\nprint(fruits[0])\nprint(fruits[1])\nprint(len(fruits))\n\nfruits.append("orange")\nprint(fruits)',
+    output: "apple\nbanana\n3\n['apple', 'banana', 'mango', 'orange']",
+    steps: [
+      "fruits = [...] puts three pieces of text into one list. Square brackets [ ] make a list; commas separate the items.",
+      "fruits[0] means: give me the item at position 0. Counting starts at 0, so position 0 is apple \u2014 the first item.",
+      "fruits[1] is banana, the second item. Position 2 would be mango.",
+      "len(fruits) counts how many items are in the list: 3.",
+      "fruits.append(\"orange\") adds orange to the end of the same list. Now it holds 4 items."
+    ],
+    mistake: 'Asking for one position too many. This list has positions 0, 1, 2 \u2014 so <code>fruits[3]</code> gives an IndexError: there is no fourth item yet. When you see IndexError, count from 0 and check len() first.',
+    recap: ["A list holds many values under one name: fruits = [\"apple\", \"banana\"]", "Counting starts at 0 \u2014 fruits[0] is the first item", "len() tells you how many items there are", "append() adds a new item to the end"],
+    quiz: { q: "colors = [\"red\", \"green\", \"blue\"]. What does print(colors[2]) print?", opts: ["green", "blue", "Error"], answer: 1, why: "Correct \u2014 blue. Positions are 0 = red, 1 = green, 2 = blue. The computer counts from 0, so [2] is the third item." }
   }
 ];
 
