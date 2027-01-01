@@ -215,12 +215,13 @@
           <button class="chip" data-jump="loops">Loops</button>
           <button class="chip" data-jump="decisions">Decisions (if / else)</button>
           <button class="chip" data-jump="lists">Lists</button>
+          <button class="chip" data-jump="functions">Functions</button>
           <button class="chip" data-jump="debug">Debug This</button>
         </div>
         <div class="meta-row">
           <span class="meta-pill"><b>100% free</b> — always</span>
           <span class="meta-pill"><b>Simple English</b> — beginner first</span>
-          <span class="meta-pill"><b>7 notes</b> ready now</span>
+          <span class="meta-pill"><b>8 notes</b> ready now</span>
         </div>
       </div>
       <aside class="hero-card" aria-label="How to use these notes">
@@ -271,6 +272,13 @@
         <p>Keep many values in one place — and remember, the computer counts from 0, not 1.</p>
         <span class="when">Wed Dec 30 · 10:30 AM NPT</span>
         <button class="btn btn-blue" data-jump="lists">Read the note →</button>
+      </article>
+        <article class="ep">
+          <div class="ep-top"><span class="ep-num">EPISODE 5</span><span class="badge badge-ready">Notes ready</span></div>
+          <h3>Functions — write once, use many times</h3>
+          <p>A function is like a recipe: write the steps once, then call its name whenever you need it.</p>
+          <span class="when">Fri Jan 1 · 10:30 AM NPT</span>
+          <button class="btn btn-blue" data-jump="functions">Read the note →</button>
       </article>
     </div>
   </section>
@@ -524,6 +532,23 @@ var NOTES = [
     mistake: 'Asking for one position too many. This list has positions 0, 1, 2 \u2014 so <code>fruits[3]</code> gives an IndexError: there is no fourth item yet. When you see IndexError, count from 0 and check len() first.',
     recap: ["A list holds many values under one name: fruits = [\"apple\", \"banana\"]", "Counting starts at 0 \u2014 fruits[0] is the first item", "len() tells you how many items there are", "append() adds a new item to the end"],
     quiz: { q: "colors = [\"red\", \"green\", \"blue\"]. What does print(colors[2]) print?", opts: ["green", "blue", "Error"], answer: 1, why: "Correct \u2014 blue. Positions are 0 = red, 1 = green, 2 = blue. The computer counts from 0, so [2] is the third item." }
+  },
+  {
+    id: "functions", num: "Note 8 \u00b7 Episode 5", cat: "python", catLabel: "Python Basics",
+    title: "Functions \u2014 write once, use many times",
+    idea: "A function is like a recipe: write the steps once, then use its name whenever you need it. Change only the name you give it, and Python does the same work again.",
+    mins: "5 min", level: "Beginner",
+    diagram: "loop",
+    code: 'def greet(name):\n    print("Namaste", name)\n\ngreet("Sita")\ngreet("Ram")',
+    output: "Namaste Sita\nNamaste Ram",
+    steps: [
+      "def makes the function. greet is its name, and name is the value you give it.",
+      "greet(\"Sita\") calls the function with Sita, so it prints Namaste Sita.",
+      "greet(\"Ram\") runs the same steps with a new name: Namaste Ram. Same recipe, new name."
+    ],
+    mistake: 'Forgetting the colon after def greet(name): \u2014 or forgetting to call the function. Defining a recipe does not cook it; greet("Sita") is what runs it.',
+    recap: ["def makes a function: def greet(name):", "Call it by name: greet(\"Sita\")", "Same steps, new value, new answer", "Write once, use many times"],
+    quiz: { q: "What does greet(\"Aama\") print?", opts: ["greet Aama", "Namaste Aama", "Namaste name"], answer: 1, why: "Correct \u2014 Namaste Aama. The function uses the name you give it, every time." }
   }
 ];
 
